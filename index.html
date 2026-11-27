@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1014"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Панель Öz Seyhan</title>
+<style>
+:root{--bg:#0d1014;--tx:#e8edf2;--card:#1b2128;--ln:#38424d}
+@media(prefers-color-scheme:light){:root{--bg:#e9edf1;--tx:#1b2430;--card:#fff;--ln:#c9d1da}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.wrap{display:flex;flex-direction:column;gap:8px;max-width:900px;margin:auto}
+@media(orientation:landscape) and (max-height:620px){.wrap{flex-direction:row;max-width:none;align-items:flex-start}.bez{flex:1.7}.hint{flex:1}}
+.bez{background:#08090a;border-radius:14px;padding:8px}
+.scr{container-type:inline-size;aspect-ratio:5/3;display:flex;flex-direction:column;gap:1cqw;padding:1cqw;font:700 2cqw Arial,sans-serif;color:#111;overflow:hidden;background:#f1ecdc;border:2px solid #777}
+.scr.g{background:#b8bcc4}
+button{font:inherit;color:#fff;border:1px solid #0007;border-radius:.6cqw;cursor:pointer;padding:.4cqw;touch-action:manipulation;text-shadow:0 0 1px #000}
+button:focus-visible{outline:3px solid #ffd54a}
+.nv{background:linear-gradient(#2f8ba6,#14566b)}.bl{background:linear-gradient(#5a63e0,#2a2f9c)}.or{background:linear-gradient(#f0922b,#b45a0a)}.dk{background:linear-gradient(#b8530f,#4b1a05)}.rd{background:#d93a1d;font-size:3.4cqw;min-width:6cqw}.pr{filter:brightness(1.5)}
+.bar{display:flex;gap:1cqw;height:7.2cqw;flex:none}.bar button{flex:1}.bar .ar2{flex:.38;background:#27325c}i.ar2{flex:.38}
+.ttl{background:linear-gradient(#5ab6ee,#1e88e5);text-align:center;font-size:3.4cqw;padding:.6cqw;flex:none;color:#0a2a52}
+.stat{background:linear-gradient(#2a9df4,#0b6fc4);text-align:center;padding:1cqw;margin-top:auto;color:#0a2a52;font-size:2.2cqw;flex:none}
+.mn{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:8.4cqw;gap:1cqw}
+.stp{font-size:5cqw}.mk{display:flex;align-items:center;justify-content:center}.mk u{text-decoration:none;background:#000;color:#ff0;padding:1cqw 2cqw 3cqw;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);font-size:3cqw}
+.inf{grid-column:1/3;grid-row:4/6;font-size:2.4cqw;line-height:1.5}.abx{grid-column:3/5;grid-row:4/6;border:1px solid #000;display:grid;grid-template-rows:1fr 1fr;background:#f6f2e4}.ar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1cqw;padding:.5cqw 1cqw;font-size:2.8cqw;font-weight:400;border-bottom:1px solid #000}.ar span{text-align:center}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:7.4cqw;gap:1cqw}.g4 button{font-size:1.9cqw}
+.hd{display:grid;grid-template-columns:1fr 11cqw 11cqw;gap:.5cqw;text-align:center;font-size:2cqw;flex:none}
+.rw{display:grid;grid-template-columns:1fr 11cqw 11cqw;gap:.5cqw;height:4.9cqw;flex:none;cursor:pointer}.rw b{background:#f4511e;display:flex;align-items:center;padding-left:1cqw;font-weight:400;font-size:2.1cqw}.vl{background:#f6dc8e;border:1px solid #b9964a;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:2.4cqw}.vl.e{visibility:hidden}
+.jw{display:flex;gap:4cqw;align-items:center;margin-top:1cqw}.jw button{padding:1.5cqw 2cqw;font-size:2cqw}.jw b{font-size:5cqw;font-weight:400}
+.pl{display:flex;flex-direction:column;flex:none}.pl div{display:flex;align-items:center;gap:6cqw;background:#f1ecdc;height:4.6cqw;border-bottom:.3cqw solid #667;font-weight:400;font-size:2.2cqw;cursor:pointer;padding-left:1cqw}.led{width:5.5cqw;height:3.2cqw;background:linear-gradient(#7a1a12,#2b0905);border:1px solid #444;flex:none}.led.lit{background:linear-gradient(#ffd34a,#e08a12)}
+.pio{align-self:center;background:linear-gradient(#f4511e,#c03a10);color:#222;font-size:1.8cqw;text-shadow:none;padding:.6cqw 4cqw}
+.al{display:grid;grid-template-columns:19cqw 1fr;font-weight:400;font-size:1.8cqw;height:3.9cqw;align-items:center;padding-left:.5cqw;background:#c9ccd8;border-bottom:1px solid #889;cursor:pointer}.al.h{background:#f1ecdc;font-size:1.6cqw}.al.f{background:#f6efd0}
+.ab{display:flex;gap:2cqw;justify-content:flex-end;flex:none}.ab button{font-size:2.6cqw;padding:.4cqw 4cqw;background:linear-gradient(#3b8de8,#1b46b8);height:6cqw}
+.rc{display:grid;grid-template-columns:7cqw 1fr 1fr;gap:.6cqw;height:4.3cqw}.rc b{background:#f4511e;color:#fff;display:flex;align-items:center;justify-content:center}.rc b.w{background:#fff;color:#111}.rc span{background:linear-gradient(#c060e0,#8a30b0);display:flex;align-items:center;justify-content:flex-end;color:#fff;padding-right:1cqw}
+.hint{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;min-height:120px}.hint b{font-size:16px}.hint .t{opacity:.65;font-size:13px}.hint .v{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:10px;background:var(--ln)}
+.how{font-size:12px;opacity:.7;margin-top:6px}
+</style></head><body><div class="wrap"><div class="bez"><div class="scr" id="s"></div></div>
+<div><div class="hint" id="h"><b>Нажимайте кнопки и строки</b><br>Здесь появится перевод и пояснение. Синяя кнопка — функция включена, оранжевая — выключена. Кнопки на экране не управляют настоящей машиной.</div>
+<div class="how">Значения и состояния индикаторов взяты с фото от 25–27.11.2026. На машине они меняются во время работы. Назначение выведено из названий, единицы измерения на панели не показаны.</div></div></div>
+<script>
+let st={OTOMATİK:1,DOLUM:1,KONVEYOR:1,'YAKA TEMİZLİK':0,FOTOSEL:0,ÜFLEME:0,'SERVO KONVEYÖR':0},run=1,cur='main',sp=0,mp=0,pp=0,rs=0,cnt=1960;
+const D={ // [tr, ru, note]
+OTOMATİK:['Автоматический','Автоматический цикл работы. Строка состояния: «Система работает в автоматическом режиме».'],
+DOLUM:['Заполнение','Включение режима заполнения (подача продукта).'],
+KONVEYOR:['Конвейер','Запуск конвейера.'],
+'YAKA TEMİZLİK':['Очистка воротника','Очистка формирующего воротника. На фото функция выключена (оранжевая).'],
+STOP:['Стоп','Остановка машины. Кнопка видна, пока машина работает. После нажатия на её месте появится START, а в строке состояния «Система стоит в автоматическом режиме».'],
+START:['Старт','Запуск машины. Кнопка видна, когда машина стоит. После нажатия на её месте появляется STOP.'],
+AYARLAR:['Настройки','Страницы параметров. Листайте кнопками « и ».'],
+BUTONLAR:['Кнопки','Экран включения и отключения функций.'],
+MANUEL:['Ручной режим','Ручное управление узлами, две страницы (кнопки « и »).'],
+REÇETE:['Рецепт','Наборы настроек под изделие: выбрать номер, сохранить или загрузить.'],
+'PLC İZLEME':['Мониторинг ПЛК','Состояние входов (INPUT, P00–P1F) и выходов (OUTPUT, P20–P4F) контроллера. Это снимок на момент съёмки: на машине индикаторы меняются во время работы.'],
+'ALARM İZLEME':['Просмотр аварий','Журнал событий: запуски, остановки, переходы в ручной режим.'],
+ÇALIŞMA:['Работа','Возврат на главный экран.'],
+'PAKET TUTUCU':['Держатель пакетов','Красные стрелки поднимают и опускают держатель пакетов.'],
+'FOLYO STANDI':['Стойка плёнки','Красные стрелки сдвигают стойку с рулоном плёнки влево и вправо.'],
+'DİKEY ÇENE':['Вертикальная губа','Вертикальная сварка шва.'],KESME:['Резка','Нож.'],PALET:['Паллета','Работа с паллетой.'],
+'FOLYO ÇEKME':['Протяжка плёнки','Подача плёнки.'],FOTOSEL:['Фотодатчик','Датчик метки или наличия изделия.'],
+ÜFLEME:['Обдув','Продувка воздухом.'],ISITMA:['Нагрев','Нагрев сварочных губ.'],'ÖN ISITMA':['Предварительный нагрев','Предпрогрев губ.'],
+KÖRÜK:['Мех (боковая складка)','Буквальный перевод «мех». Вероятно, формирование боковой складки пакета.'],
+'PAKET İTİCİ':['Толкатель пакетов','Выталкивание пакетов.'],VİBRASYON:['Вибрация','Встряхивание для уплотнения.'],
+'PK.MAKİNASI İLE ÇALIŞ':['Работать с упаковочной машиной','Режим совместной работы с машиной, подающей пакеты.'],
+'SERVO KONVEYÖR':['Серво-конвейер','Конвейер с сервоприводом. На фото выключен (оранжевая).'],
+'ÇİFT DOLUM':['Двойное заполнение','Заполнение в два приёма.'],'TEK SIRA DOLUM':['Заполнение в один ряд','Один ряд.'],
+EMNİYET:['Безопасность','Контроль защитных устройств. На фото оранжевая (выключена). Не меняйте без необходимости.'],
+'YATAY ÇENEYİ KAPAT':['Закрыть горизонтальную губу','Ручное закрытие горизонтальной губы.'],
+'YATAY ÇENEYİ AÇ':['Открыть горизонтальную губу','Ручное открытие горизонтальной губы.'],
+'SÜREKLİ ÜFLEME':['Постоянный обдув','Непрерывный обдув, в отличие от импульсного «ÜFLEME».'],
+'FOLYO AÇMA':['Разматывание плёнки','Размотка плёнки с рулона (буквально «открытие плёнки»).'],
+'DOLUM KLEPESİ':['Заслонка заполнения','Ручное срабатывание заслонки заполнения.'],
+'YAKA KLEPESİ':['Заслонка воротника','Ручное срабатывание заслонки воротника.'],
+'ÜST SIRALAMA KONVEYÖRÜ':['Верхний конвейер упорядочивания','Конвейер, который выстраивает пакеты по порядку (верхний).'],
+'ALT SIRALAMA KONVEYÖRÜ':['Нижний конвейер упорядочивания','Тот же узел, нижний.'],
+'DÖNÜŞ KONVEYÖRÜ':['Возвратный конвейер','Конвейер возврата (назначение выведено из названия).'],
+'DOLUM PAKET SIKIŞTIRMA':['Сжатие пакета при заполнении','Ручное включение сжатия.'],
+'YATAY ÇENE SERVO RESET':['Сброс сервопривода горизонтальной губы','Сбрасывает состояние сервопривода. Нажимайте только при остановленной машине.'],
+'1. DOLUM KONVEYÖRÜ':['Конвейер заполнения 1','Ручной пуск конвейера.'],
+'2. DOLUM KONVEYÖRÜ':['Конвейер заполнения 2','Ручной пуск конвейера.'],
+'3. DOLUM KONVEYÖRÜ':['Конвейер заполнения 3','Ручной пуск конвейера.'],
+'DOLUM YÖNÜ KONVEYÖRÜ RESET':['Сброс конвейера направления заполнения','Сброс положения этого конвейера.'],
+'DOLUM YÖNÜ KONVEYÖRÜ İLERİ':['Конвейер направления заполнения: вперёд','Ручное движение вперёд.'],
+'DOLUM YÖNÜ KONVEYÖRÜ GERİ':['Конвейер направления заполнения: назад','Ручное движение назад.'],
+SİL:['Удалить','Стирает записи журнала. Не нажимайте, если журнал может понадобиться.'],
+ALMARR:['Прокрутка журнала','Стрелки листают список вверх и вниз.'],
+KAYDET:['Сохранить','Сохраняет текущие настройки под выбранным номером рецепта. Прежние данные в этом номере будут перезаписаны.'],
+YÜKLE:['Загрузить','Загружает рецепт выбранного номера в рабочие настройки.'],
+RECSEL:['Выбор номера рецепта','Стрелки меняют номер рецепта (на фото выбран 95).']};
+const M1=['DİKEY ÇENE','YATAY ÇENEYİ KAPAT','YATAY ÇENEYİ AÇ','KESME','FOLYO ÇEKME','ÜFLEME','SÜREKLİ ÜFLEME','KÖRÜK','PAKET İTİCİ','FOLYO AÇMA','DOLUM KLEPESİ','YAKA KLEPESİ','VİBRASYON','ÜST SIRALAMA KONVEYÖRÜ','ALT SIRALAMA KONVEYÖRÜ','DÖNÜŞ KONVEYÖRÜ','DOLUM PAKET SIKIŞTIRMA','YATAY ÇENE SERVO RESET'],M2=['1. DOLUM KONVEYÖRÜ','2. DOLUM KONVEYÖRÜ','3. DOLUM KONVEYÖRÜ','DOLUM YÖNÜ KONVEYÖRÜ RESET','DOLUM YÖNÜ KONVEYÖRÜ İLERİ','DOLUM YÖNÜ KONVEYÖRÜ GERİ'];
+const AL=[['09:04','SİSTEM OTOMATİKTE ÇALIŞIYOR','Система работает в автоматическом режиме'],['08:49','SİSTEM OTOMATİKTE DURUYOR','Система остановилась в автоматическом режиме'],['07:09','SİSTEM OTOMATİKTE ÇALIŞIYOR','Система работает в автоматическом режиме'],['07:09','SİSTEM OTOMATİKTE DURUYOR','Система остановилась в автоматическом режиме'],['06:55','MAKINA CALISIYORKEN MANUEL MODA ALINDI','Машину перевели в ручной режим во время работы'],['06:29','SİSTEM OTOMATİKTE ÇALIŞIYOR','Система работает в автоматическом режиме'],['06:29','SİSTEM OTOMATİKTE DURUYOR','Система остановилась в автоматическом режиме'],['06:04','MAKINA CALISIYORKEN MANUEL MODA ALINDI','Машину перевели в ручной режим во время работы'],['06:04','SİSTEM OTOMATİKTE ÇALIŞIYOR','Система работает в автоматическом режиме']];
+const RC=[['95','0',''],['96','0',''],['97','0',''],['98','0',''],['99','0',''],['**','0',''],['**','4390','AG'],['**','0','']];
+const BT=[['DİKEY ÇENE','KESME','PALET','FOLYO ÇEKME'],['FOTOSEL','ÜFLEME','ISITMA','ÖN ISITMA'],['KÖRÜK','PAKET TUTUCU','PAKET İTİCİ','VİBRASYON'],['PK.MAKİNASI İLE ÇALIŞ','SERVO KONVEYÖR','ÇİFT DOLUM','TEK SIRA DOLUM'],['EMNİYET']].flat();
+BT.forEach(k=>{if(!(k in st))st[k]=1});st['EMNİYET']=0;
+const P={
+jaw:{c:0,r:[['YATAY ÇENE KAPALI POZİSYONU','Горизонтальная губа: закрытое положение','1540',''],['YATAY ÇENE AÇIK POZİSYONU','Горизонтальная губа: открытое положение','55',''],['YATAY ÇENE MOTORU HIZI','Скорость двигателя горизонтальной губы','2550','']],
+ x:'Кнопка «KAPANIŞ POZİSYONU İÇİN ÇENEYİ AYARLA» (настроить губу для положения закрытия). Текущее положение на фото: 1540.'},
+fill:{c:0,r:[['DOLUM YÖNÜ KONVEYÖRÜ GECİKME SÜRESİ','Задержка конвейера направления заполнения','20 / 20','Два поля, заголовков на экране нет.'],['DOLUM YÖNÜ KONVEYÖRÜ POZİSYONU','Положение этого конвейера','0 / 900','Два поля.'],['DOLUM YÖNÜ KONVEYÖRÜ HIZI','Скорость этого конвейера','150',''],['DOLUM KLEPESİ GECİKME SÜRESİ','Задержка заслонки заполнения','20',''],['DOLUM KLEPESİ SÜRESİ','Время работы заслонки заполнения','27',''],['YAKA KLEPESİ GECİKME SÜRESİ','Задержка заслонки воротника','60',''],['YAKA KLEPESİ SÜRESİ','Время работы заслонки воротника','80','']]},
+conv:{c:0,r:[['2.KONVEYÖR MOTORU HIZI','Скорость двигателя 2-го конвейера','45.00',''],['3.KONVEYÖR MOTORU HIZI','Скорость двигателя 3-го конвейера','72.00',''],['FOLYO ÇEKME MOTORU HIZI 1/2','Скорость двигателя протяжки плёнки: 1-я и 2-я','22.00 / 10.00',''],['FOLYO ÇEKME GECİKME SÜRESİ','Задержка протяжки плёнки','10',''],['VİBRASYON GECİKME SÜRESİ','Задержка вибрации','0',''],['VİBRASYON TİTREŞİM ARALIĞI','Интервал вибрации','0',''],['VİBRASYON SÜRESİ','Длительность вибрации','304','']]},
+hold:{c:0,r:[['PAKET TUTUCU MOTORU HIZI (AŞAĞI)','Скорость держателя пакетов вниз','50.00',''],['PAKET TUTUCU MOTORU HIZI (YUKARI)','Скорость держателя пакетов вверх','80.00',''],['1 KATTAKİ PAKET ADEDİ','Пакетов в одном слое','2','2 в слое и 20 всего дают 10 слоёв.'],['DOLUM KLEPESİ 1.BOŞALTMA ADEDİ','Количество пакетов при первой выгрузке заслонки заполнения','10',''],['TOPLAM PAKET ADEDİ','Общее количество пакетов','20',''],['PAKET BOYU','Длина пакета','530',''],['ÇIKIŞ KONVEYÖRÜ SÜRESİ','Время работы выходного конвейера','330','']]},
+d1:{c:1,r:[['DOLUM PAKET SIKIŞTIRMA','Сжатие пакета при заполнении','2|25',''],['YATAY ÇENE','Горизонтальная губа','15|200',''],['DİKEY ÇENE','Вертикальная губа','10|20',''],['KESME','Резка (нож)','100|130',''],['KÖRÜK','Боковая складка («мех»)','10|40',''],['ÜFLEME','Обдув','130|500',''],['PAKET TUTUCU','Держатель пакетов','18|30','']]},
+d2:{c:1,r:[['PAKET İTİCİ','Толкатель пакетов','5|50',''],['DİKEY ÇENE ÖN ISITMA','Предпрогрев вертикальной губы','200|1',''],['YATAY ÇENE ÖN ISITMA','Предпрогрев горизонтальной губы','450|2',''],['DİKEY ÇENE ISITMA','Нагрев вертикальной губы','4|6',''],['YATAY ÇENE ISITMA','Нагрев горизонтальной губы','22|30','Если шов не проварен или пережжён, меняют время нагрева малыми шагами.']]}};
+const IO={i:mk(`ENCODER A FAZI|Энкодер, фаза A|1
+ENCODER B FAZI|Энкодер, фаза B|0
+FOTOSEL|Фотодатчик|0
+ACİL STOP BUTONU|Кнопка аварийного останова|1
+PAKET SAYMA SENSÖRÜ|Датчик подсчёта пакетов|1
+FOLYO AÇMA START SENSÖRÜ|Датчик старта размотки плёнки|0
+FOLYO AÇMA STOP SENSÖRÜ|Датчик остановки размотки плёнки|0
+FAZ SIRASI RÖLESİ|Реле последовательности фаз|0
+ALT ÜST SIRALAMA KONVEYÖR MOTORU ARIZA|Авария двигателя нижнего и верхнего конвейеров упорядочивания|0
+FOLYO BİTTİ SENSÖRÜ|Датчик «плёнка закончилась»|0
+ALT SIRALAMA KONVEYÖR SENSÖRÜ|Датчик нижнего конвейера упорядочивания|1
+ÜST SIRALAMA KONVEYÖR SENSÖRÜ|Датчик верхнего конвейера упорядочивания|1
+YATAY ÇENE SERVOMOTORU SIFIRLAMA SENSÖRÜ|Датчик нуля сервомотора горизонтальной губы|0
+YATAY ÇENE SERVOMOTORU BASKI SENSÖRÜ|Датчик прижима сервомотора горизонтальной губы|1
+DOLUM KONVEYÖR SERVOMOTORU SIFIRLAMA SENSÖRÜ|Датчик нуля серво конвейера заполнения|0
+DÖNÜŞ KONVEYÖR MOTORU ARIZA|Авария двигателя возвратного конвейера|0
+FOLYO STANDI SOL LİMİT SENSÖRÜ|Левый концевой датчик стойки плёнки|0
+FOLYO STANDI SAĞ LİMİT SENSÖRÜ|Правый концевой датчик стойки плёнки|0
+FOLYO STANDI MOTORU ARIZA|Авария двигателя стойки плёнки|0
+FOLYO ÇEKME MOTORU ARIZA|Авария двигателя протяжки плёнки|0
+YATAY ÇENE SERVOMOTORU ARIZA|Авария сервомотора горизонтальной губы|0
+DOLUM KONVEYÖR SERVOMOTORU ARIZA|Авария серво конвейера заполнения|0
+KAPI EMNİYET SENSÖRÜ|Датчик безопасности двери|0
+TAŞIMA KONVEYÖR MOTORLARI ARIZA|Авария двигателей транспортных конвейеров|0
+ÇIKIŞ KONVEYÖR MOTORU ARIZA|Авария двигателя выходного конвейера|0
+1.KONVEYÖR MOTORU ARIZA|Авария двигателя 1-го конвейера|0
+FOLYO AÇMA MOTORU ARIZA|Авария двигателя размотки плёнки|0
+2.KONVEYÖR MOTORU ARIZA|Авария двигателя 2-го конвейера|0
+KAPI EMNİYET SENSÖRÜ|Датчик безопасности двери (второй)|0
+PAKET TUTUCU MOTORU ARIZA|Авария двигателя держателя пакетов|0
+PAKET TUTUCU ÜST LİMİT SENSÖRÜ|Верхний концевой датчик держателя пакетов|1
+PAKET TUTUCU ALT LİMİT SENSÖRÜ|Нижний концевой датчик держателя пакетов|0`,0),o:mk(`YATAY ÇENE SERVOMOTORU PULS|Импульсы сервомотора горизонтальной губы|0
+DOLUM SERVOKONVEYÖR MOTORU PULS|Импульсы серво конвейера заполнения|0
+YATAY ÇENE SERVOMOTORU DIR|Направление сервомотора горизонтальной губы|0
+DOLUM SERVOKONVEYÖR MOTORU DIR|Направление серво конвейера заполнения|0
+1.YAKA KLEPESİ SELENOİD VALFİ|Соленоидный клапан 1-й заслонки воротника|0
+YATAY ÇENE SERVOMOTORU SV ON|Включение сервопривода горизонтальной губы|1
+YATAY ÇENE SERVOMOTORU SV RST|Сброс сервопривода горизонтальной губы|0
+KÖRÜK SELENOİD VALFİ|Соленоидный клапан «меха» (боковой складки)|0
+1.KONVEYÖR MOTORU|Двигатель 1-го конвейера|1
+2.KONVEYÖR MOTORU|Двигатель 2-го конвейера|1
+DOLUM SERVO KONVEYÖR MOTORU ON|Включение серво конвейера заполнения|1
+PAKETLEME MAKİNASI STOP|Упаковочная машина: сигнал стоп|0
+DİKEY ÇENE SELENOİD VALFİ|Соленоидный клапан вертикальной губы|0
+3.KONVEYÖR MOTORU|Двигатель 3-го конвейера|1
+|Не используется|0
+PAKETLEME MAKİNASI START|Упаковочная машина: сигнал старт|1
+VİBRASYON SELNOİD VALFİ|Соленоидный клапан вибрации|0
+YATAY ÇENE SELENOİD VALFİ|Соленоидный клапан горизонтальной губы|0
+KESME SELENOİD VALFİ|Соленоидный клапан ножа|0
+ÜFLEME SELENOİD VALFİ|Соленоидный клапан обдува|0
+FOLYO ÇEKME MOTORU|Двигатель протяжки плёнки|0
+YATAY ÇENE ŞOK ISI|Импульсный нагрев горизонтальной губы|0
+FOLYO STANDI MOTORU SOLA|Двигатель стойки плёнки влево|0
+FOLYO STANDI MOTORU SAĞA|Двигатель стойки плёнки вправо|0
+ÇIKIŞ KONVEYÖRÜ MOTORU|Двигатель выходного конвейера|0
+ALARM BUZZER|Звуковой сигнал аварии|0
+2.YAKA KLEPESİ SELENOİD VALFİ|Соленоидный клапан 2-й заслонки воротника|0
+DOLUM SERVOKONVEYOR MOTORU RESET|Сброс серво конвейера заполнения|0
+SÜREKLİ ÜFLEME SELENOİD VALFİ|Соленоидный клапан непрерывного обдува|0
+DİKEY ÇENE ŞOK ISI|Импульсный нагрев вертикальной губы|0
+PALET SIKMA SELENOİD VALFİ|Соленоидный клапан зажима паллеты|1
+FOLYO AÇMA MOTORU|Двигатель размотки плёнки|0
+PAKET İTİCİ SELENOİD VALFİ|Соленоидный клапан толкателя пакетов|0
+PAKET TUTUCU MOTORU YUKARI|Двигатель держателя пакетов вверх|0
+PAKET TUTUCU MOTORU AŞAĞI|Двигатель держателя пакетов вниз|0
+DOLUM KLEPESİ SELENOİD VALFİ 1|Соленоидный клапан 1-й заслонки заполнения|0
+TAŞIMA KONVEYÖRÜ|Транспортный конвейер|1
+ACİL STOP LAMBASI|Лампа аварийного останова|0
+ÜST SIRALAMA KONVEYÖR MOTORU|Двигатель верхнего конвейера упорядочивания|1
+ALT SIRALAMA KONVEYÖR MOTORU|Двигатель нижнего конвейера упорядочивания|1
+DOLUM PAKET SIKIŞTIRMA|Сжатие пакета при заполнении|0
+DÖNÜŞ KONVEYÖR MOTORU|Двигатель возвратного конвейера|1
+DOLUM KLEPESİ SELENOİD VALFİ 2|Соленоидный клапан 2-й заслонки заполнения|0
+|Не используется|0
+|Не используется|0
+|Не используется|0
+|Не используется|0
+|Не используется|0`,32)};
+function mk(t,b){return t.split('\n').map((l,i)=>{const[a,r,x]=l.split('|'),c='P'+(b+i).toString(16).toUpperCase().padStart(2,'0');return[c,a,+x,c+'_'+a,r]})}
+
+const L=['jaw','fill','conv','hold','d1','d2','x'],PL=IO.i.concat(IO.o),NAV={AYARLAR:'set','PLC İZLEME':'plc',MANUEL:'man',BUTONLAR:'btn',ÇALIŞMA:'main','ALARM İZLEME':'alm'};
+D.KAPANIŞ=['Настроить губу для положения закрытия','Выставляет горизонтальную губу в положение закрытия. Рядом показано текущее положение (на фото 1540). Делайте это при остановленной машине.'];
+D.RECROW=['Строка рецепта','Номер рецепта и его название. В списке на фото записан «4390 AG» (на двух снимках надпись читалась то как A2, то как AG).'];
+D.MK13=['Чёрный маркер с числом','На экране не подписан (на фото 13). Назначение уточните по паспорту.'];
+D.CLK=['Дата и время','Текущие дата и время панели. Рядом: скорость машины, счётчик пакетов и номер рецепта.'];
+D.X=['Страница не сфотографирована','Эта страница настроек есть на панели, но фото её нет. Пришлите фото, и я добавлю её.'];
+const $=i=>document.getElementById(i),c=k=>st[k]?'bl':'or';
+function show(t,r,n,v){$('h').innerHTML='<b>'+r+'</b><br><span class="t">'+t+'</span>'+(v?'<br><span class="v">Значение: '+v+'</span>':'')+(n?'<p style="margin:6px 0 0">'+n+'</p>':'')}
+function info(k){const d=D[k];if(d)show(k,d[0],d[1])}
+const b=(k,cl,a,l)=>`<button class="${cl}" data-k="${k}" data-a="${a}">${l||k}</button>`;
+function bar(ks,pv,nx){return '<div class="bar">'+(pv?'<button class="ar2 nv" data-a="pp">«</button>':'<i class="ar2"></i>')+ks.map(k=>b(k,'nv',NAV[k])).join('')+(nx?'<button class="ar2 nv" data-a="pn">»</button>':'<i class="ar2"></i>')+'</div>'}
+const stat=()=>'<div class="stat">'+(run?'SİSTEM OTOMATİKTE ÇALIŞIYOR':'SİSTEM OTOMATİKTE DURUYOR')+'</div>';
+const T=new Date,pad=n=>String(n).padStart(2,'0'),clk=()=>{const d=new Date;return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+'&nbsp;&nbsp;&nbsp;'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+function draw(){let h='',g=0;
+if(cur=='main')h=`<div class="ttl">ÖZ SEYHAN MAKİNA SANAYİ</div><div class="mn">${b('OTOMATİK',c('OTOMATİK'),'tg')}${b('DOLUM',c('DOLUM'),'tg')}${b('AYARLAR','nv','set')}${b('BUTONLAR','nv','btn')}${b('KONVEYOR',c('KONVEYOR'),'tg')}${b('YAKA TEMİZLİK',c('YAKA TEMİZLİK'),'tg','YAKA<br>TEMİZLİK')}${b('MANUEL','nv','man')}${b('REÇETE','nv','rec')}<button class="stp ${run?'bl':'or'}" data-a="run" data-k="${run?'STOP':'START'}">${run?'STOP':'START'}</button><span class="mk" data-k="MK13"><u>13</u></span>${b('PLC İZLEME','nv','plc')}${b('ALARM İZLEME','nv','alm')}<div class="inf" data-k="CLK"><span id="clk">${clk()}</span><br>MAKİNA HIZI: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br>PAKET SAYISI &nbsp;&nbsp;&nbsp;<span id="cnt">${cnt}</span>&nbsp;&nbsp;&nbsp;&nbsp;REÇETE: 0</div><div class="abx"><div class="ar">${b('PAKET TUTUCU','rd','m','↑')}<span>PAKET TUTUCU</span>${b('PAKET TUTUCU','rd','m','↓')}</div><div class="ar" style="border:0">${b('FOLYO STANDI','rd','m','←')}<span>FOLYO STANDI</span>${b('FOLYO STANDI','rd','m','→')}</div></div></div>`+stat();
+else if(cur=='btn')h=bar(['AYARLAR','PLC İZLEME','MANUEL','ÇALIŞMA'])+'<div class="g4">'+BT.map(k=>b(k,c(k),'tg')).join('')+'</div>'+stat();
+else if(cur=='man'){const q=mp?M2:M1;h=bar(['AYARLAR','PLC İZLEME','BUTONLAR','ÇALIŞMA'],mp,!mp)+'<div class="g4">'+q.map((k,i)=>b(k,(mp?i>2:i>15)?'dk':'or','m')).join('')+'</div>'+stat()}
+else if(cur=='alm'){g=1;h=bar(['AYARLAR','MANUEL','BUTONLAR','ÇALIŞMA'])+'<div class="al h"><span>ALARM ZAMANI</span><span style="text-align:center">ALARM MESAJLARI</span></div>'+AL.map((r,i)=>`<div class="al ${i?'':'f'}" data-al="${i}"><span>26/11/26 ${r[0]}</span><span>${r[1]}</span></div>`).join('')+'<div class="ab">'+b('ALMARR','','m','▼')+b('ALMARR','','m','▲')+b('SİL','','m','SİL')+'</div>'+stat()}
+else if(cur=='rec'){g=1;const N=['95','96','97','98','99','**','**','**'];h=bar(['AYARLAR','MANUEL','BUTONLAR','ÇALIŞMA'])+'<div style="display:flex;gap:1cqw;flex:none"><div class="vl" style="flex:1;background:#f1ecdc;height:4.6cqw">0</div><div class="vl" style="flex:2.5;background:#f1ecdc"></div></div><div style="display:flex;gap:2cqw"><div style="flex:3;display:flex;flex-direction:column;gap:.5cqw">'+RC.map((r,i)=>`<div class="rc" data-k="RECROW"><b class="${i==rs?'w':''}">${N[i]}</b><span>${r[1]}</span><span style="justify-content:flex-start">${r[2]}</span></div>`).join('')+'</div><div style="flex:1.3;display:flex;flex-direction:column;align-items:center;justify-content:space-around">'+b('KAYDET','','m','KAYDET').replace('<button','<button style="background:none;font-size:2.6cqw"')+`<div style="display:flex;flex-direction:column;align-items:center;gap:1cqw"><button class="nv" style="background:#3b8de8;padding:.5cqw 3cqw;font-size:3cqw" data-a="ru" data-k="RECSEL">▲</button><button class="dk" style="font-size:3.6cqw;padding:.6cqw 3cqw" data-k="RECSEL">${N[rs]}</button><button style="background:#3b8de8;padding:.5cqw 3cqw;font-size:3cqw" data-a="rd" data-k="RECSEL">▼</button></div>`+b('YÜKLE','','m','YÜKLE').replace('<button','<button style="background:none;font-size:2.6cqw"')+'</div></div>'+stat()}
+else if(cur=='plc'){const n=PL.slice(pp*8,pp*8+8);h=bar(['AYARLAR','BUTONLAR','ALARM İZLEME','ÇALIŞMA'],pp>0,pp<9)+'<div class="pl">'+n.map((r,i)=>`<div data-i="${pp*8+i}"><i class="led ${r[2]?'lit':''}"></i><span>${r[3]}</span></div>`).join('')+`</div><button class="pio" data-a="pv" data-k="PLC İZLEME">PLC İZLEME ${pp<4?'OUTPUT':'INPUT'}</button>`+stat()}
+else{g=1;const p=P[L[sp]];h=bar(['PLC İZLEME','MANUEL','BUTONLAR','ÇALIŞMA'],sp>0,sp<6);if(!p)h+=`<div class="rw" data-k="X" style="height:auto;display:block;padding:3cqw;background:#f1ecdc;font-weight:400">Эта страница настроек не сфотографирована. Нажмите «<<», чтобы вернуться.</div>`;else{if(p.c)h+='<div class="hd"><span></span><span>GECİKME</span><span>ÇALIŞMA</span></div>';h+=p.r.map((r,j)=>{const v=r[2].split(p.c?'|':' / '),w=v.length<2?['',v[0]]:v;return`<div class="rw" data-r="${j}"><b>${r[0]}</b><span class="vl ${w[0]===''?'e':''}">${w[0]}</span><span class="vl">${w[1]}</span></div>`}).join('');if(L[sp]=='jaw')h+=`<div class="jw"><button class="dk" data-k="KAPANIŞ" data-a="m">KAPANIŞ POZİSYONU<br>İÇİN ÇENEYİ AYARLA</button><b>1540</b></div>`}h+=stat()}
+$('s').className='scr'+(g?' g':'');$('s').innerHTML=h}
+$('s').addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-r],[data-i],[data-al],[data-k]');if(!t)return;const a=t.dataset.a,k=t.dataset.k;
+if(t.dataset.i!==undefined){const r=PL[t.dataset.i];show(r[3],r[4],'В момент съёмки индикатор '+(r[2]?'светился':'не светился')+'. На машине он меняется во время работы.');return}
+if(t.dataset.al!==undefined){const r=AL[t.dataset.al];show(r[1],r[2],'26.11.2026, '+r[0]);return}
+if(t.dataset.r!==undefined){const p=P[L[sp]],r=p.r[t.dataset.r];show(r[0],r[1],r[3],p.c?'задержка '+r[2].split('|')[0]+', работа '+r[2].split('|')[1]:r[2]);return}
+if(a=='run'){run=run?0:1;draw();info(k);return}
+if(a=='tg'){st[k]=st[k]?0:1;draw();info(k);return}
+if(a=='pv'){pp=pp<4?4:0;draw();info(k);return}
+if(a=='ru'||a=='rd'){rs=(rs+(a=='rd'?1:7))%8;draw();info(k);return}
+if(a=='pp'||a=='pn'){const d=a=='pn'?1:-1;if(cur=='set')sp=Math.max(0,Math.min(6,sp+d));else if(cur=='man')mp=Math.max(0,Math.min(1,mp+d));else pp=Math.max(0,Math.min(9,pp+d));draw();if(cur=='set'&&sp==6)info('X');return}
+if(a=='m'){t.classList.add('pr');setTimeout(()=>t.classList.remove('pr'),180);info(k);return}
+if(a){cur=a;draw();info(k);return}
+if(k)info(k)});
+draw();setInterval(()=>{const c1=$('clk');if(c1)c1.innerHTML=clk();if(run&&cur=='main'&&Math.random()<.34){cnt++;const q=$('cnt');if(q)q.textContent=cnt}},1000);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+</script></body></html>
