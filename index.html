@@ -32,9 +32,22 @@ button:focus-visible{outline:3px solid #ffd54a}
 .rc{display:grid;grid-template-columns:7cqw 1fr 1fr;gap:.6cqw;height:4.3cqw}.rc b{background:#f4511e;color:#fff;display:flex;align-items:center;justify-content:center}.rc b.w{background:#fff;color:#111}.rc span{background:linear-gradient(#c060e0,#8a30b0);display:flex;align-items:center;justify-content:flex-end;color:#fff;padding-right:1cqw}
 .hint{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;min-height:120px}.hint b{font-size:16px}.hint .t{opacity:.65;font-size:13px}.hint .v{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:10px;background:var(--ln)}
 .how{font-size:12px;opacity:.7;margin-top:6px}
+@media(orientation:portrait){
+.scr{aspect-ratio:3/4.4;font-size:2.7cqw;gap:1.5cqw;padding:1.5cqw}
+.bar{height:10cqw}.bar button{font-size:2.3cqw;line-height:1.1;padding:.3cqw}.bar .ar2{flex:.3;font-size:3.5cqw}i.ar2{flex:.3}
+.ttl{font-size:5cqw;padding:1.2cqw}.stat{font-size:3cqw;padding:1.6cqw}
+.mn{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(10cqw,auto);gap:1.5cqw}
+.mn button{font-size:3cqw}.mn .nv{order:2}.mn .stp,.mn .mk{order:1}.stp{font-size:6cqw}.mk u{font-size:4cqw}
+.inf{grid-column:1/3;grid-row:auto;order:3;font-size:3.2cqw}.abx{grid-column:1/3;grid-row:auto;order:4}.ar{font-size:3.4cqw;padding:1cqw}.rd{font-size:5cqw;min-width:10cqw}
+.g4{grid-template-columns:1fr 1fr;grid-auto-rows:9cqw;gap:1.5cqw}.g4 button{font-size:2.7cqw}
+.hd{grid-template-columns:1fr 15cqw 15cqw;font-size:2.6cqw}.rw{grid-template-columns:1fr 15cqw 15cqw;height:9.5cqw}.rw b{font-size:2.7cqw;line-height:1.1}.vl{font-size:3cqw}
+.jw button{font-size:2.6cqw}.jw b{font-size:7cqw}
+.pl div{height:9.2cqw;gap:3cqw;font-size:2.8cqw;line-height:1.1}.led{width:8cqw;height:4.5cqw}.pio{font-size:2.6cqw}
+.al{grid-template-columns:30cqw 1fr;font-size:2.6cqw;height:7.2cqw}.al.h{font-size:2.5cqw}.ab button{font-size:4cqw;height:9cqw}
+.rc{height:7cqw;font-size:3cqw}}
 </style></head><body><div class="wrap"><div class="bez"><div class="scr" id="s"></div></div>
 <div><div class="hint" id="h"><b>Нажимайте кнопки и строки</b><br>Здесь появится перевод и пояснение. Синяя кнопка — функция включена, оранжевая — выключена. Кнопки на экране не управляют настоящей машиной.</div>
-<div class="how">Значения и состояния индикаторов взяты с фото от 25–27.11.2026. На машине они меняются во время работы. Назначение выведено из названий, единицы измерения на панели не показаны.</div></div></div>
+<div class="how">Значения и состояния индикаторов показаны как на фото, на машине они меняются во время работы. Назначение выведено из названий, единицы измерения на панели не показаны.</div></div></div>
 <script>
 let st={OTOMATİK:1,DOLUM:1,KONVEYOR:1,'YAKA TEMİZLİK':0,FOTOSEL:0,ÜFLEME:0,'SERVO KONVEYÖR':0},run=1,cur='main',sp=0,mp=0,pp=0,rs=0,cnt=1960;
 const D={ // [tr, ru, note]
@@ -201,7 +214,7 @@ else if(cur=='plc'){const n=PL.slice(pp*8,pp*8+8);h=bar(['AYARLAR','BUTONLAR','A
 else{g=1;const p=P[L[sp]];h=bar(['PLC İZLEME','MANUEL','BUTONLAR','ÇALIŞMA'],sp>0,sp<6);if(!p)h+=`<div class="rw" data-k="X" style="height:auto;display:block;padding:3cqw;background:#f1ecdc;font-weight:400">Эта страница настроек не сфотографирована. Нажмите «<<», чтобы вернуться.</div>`;else{if(p.c)h+='<div class="hd"><span></span><span>GECİKME</span><span>ÇALIŞMA</span></div>';h+=p.r.map((r,j)=>{const v=r[2].split(p.c?'|':' / '),w=v.length<2?['',v[0]]:v;return`<div class="rw" data-r="${j}"><b>${r[0]}</b><span class="vl ${w[0]===''?'e':''}">${w[0]}</span><span class="vl">${w[1]}</span></div>`}).join('');if(L[sp]=='jaw')h+=`<div class="jw"><button class="dk" data-k="KAPANIŞ" data-a="m">KAPANIŞ POZİSYONU<br>İÇİN ÇENEYİ AYARLA</button><b>1540</b></div>`}h+=stat()}
 $('s').className='scr'+(g?' g':'');$('s').innerHTML=h}
 $('s').addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-r],[data-i],[data-al],[data-k]');if(!t)return;const a=t.dataset.a,k=t.dataset.k;
-if(t.dataset.i!==undefined){const r=PL[t.dataset.i];show(r[3],r[4],'В момент съёмки индикатор '+(r[2]?'светился':'не светился')+'. На машине он меняется во время работы.');return}
+if(t.dataset.i!==undefined){const r=PL[t.dataset.i];show(r[3],r[4],'Индикатор показан '+(r[2]?'горящим':'погасшим')+', как на фото. На машине он меняется во время работы.');return}
 if(t.dataset.al!==undefined){const r=AL[t.dataset.al];show(r[1],r[2],'26.11.2026, '+r[0]);return}
 if(t.dataset.r!==undefined){const p=P[L[sp]],r=p.r[t.dataset.r];show(r[0],r[1],r[3],p.c?'задержка '+r[2].split('|')[0]+', работа '+r[2].split('|')[1]:r[2]);return}
 if(a=='run'){run=run?0:1;draw();info(k);return}
